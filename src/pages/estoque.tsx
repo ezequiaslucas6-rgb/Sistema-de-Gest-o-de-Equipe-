@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { StockImportDialog } from "../components/StockImportDialog";
 import { StockWeekPanel } from "../components/StockWeekPanel";
 import { StockServicesPanel } from "../components/StockServicesPanel";
+import { StockAssetsPanel } from "../components/StockAssetsPanel";
 import { scheduleEngine } from "../helpers/scheduleEngine";
 import { useProfile } from "../helpers/profile";
 import { toast } from "../helpers/toast";
@@ -38,7 +39,7 @@ import styles from "./estoque.module.css";
 export const DEFAULT_CHECKER = "JOÃO BATISTA DECARLI JUNIOR";
 
 type Sector = "suporte" | "infraestrutura";
-type Tab = "colaboradores" | "semana" | "conferencias" | "reposicao" | "servicos" | "itens" | "importacoes";
+type Tab = "colaboradores" | "semana" | "conferencias" | "patrimonio" | "reposicao" | "servicos" | "itens" | "importacoes";
 
 type LineForm = { itemId: number; expected: string; counted: string; note: string };
 type CountForm = { id?: number; technicianId: string; date: string; checker: string; notes: string; lines: LineForm[]; status: CountStatus; updateBalances: boolean };
@@ -477,6 +478,7 @@ export default function StockPage() {
             ["colaboradores", "Colaboradores"],
             ["semana", "Agenda e abastecimento"],
             ["conferencias", "Conferências"],
+            ["patrimonio", "Patrimônio"],
             ["reposicao", `Reposição${restockGroups.length ? ` (${restockGroups.length})` : ""}`],
             ["servicos", "Fluxo de serviço"],
             ["itens", "Itens e mín./máx."],
@@ -562,6 +564,7 @@ export default function StockPage() {
         </section>
       )}
 
+      {tab === "patrimonio" && data && <StockAssetsPanel data={data} checker={defaultChecker} />}
       {tab === "semana" && data && <StockWeekPanel data={data} sector={sector} query={query} />}
       {tab === "servicos" && data && <StockServicesPanel data={data} sector={sector} />}
 
