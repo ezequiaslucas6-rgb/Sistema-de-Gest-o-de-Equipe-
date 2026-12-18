@@ -72,17 +72,29 @@ export function StockAssetsPanel({ data, checker }: { data: StockData; checker: 
 
   const printSheet = () => {
     if (!tech) return;
-    const assetCodes = new Set(myAssets.map((a) => a.productCode));
+    // Ficha única: patrimônio unidade a unidade + material sem patrimônio
+    // por quantidade. Se o saldo de um produto com patrimônio for maior que
+    // os patrimônios listados, o excedente entra na seção de quantidade
+    // (ex.: saldo 5 com 1 patrimônio → 4 sem patrimônio listado).
+    const assetQtyByCode = new Map<string, number>();
+    for (const a of myAssets) assetQtyByCode.set(a.productCode, (assetQtyByCode.get(a.productCode) ?? 0) + 1);
     const quantityLines = data.balances
       .filter((b) => b.technicianId === tech.id)
-      .map((b) => data.items.find((i) => i.id === b.itemId))
-      .filter((i) => i && !(i.code && assetCodes.has(i.code)))
-      .map((i) => ({
-        name: i!.name, code: i!.code, unit: i!.unit,
-        balance: data.balances.find((b) => b.technicianId === tech.id && b.itemId === i!.id)?.qty ?? 0,
-        min: i!.minQty, max: i!.maxQty,
-      }));
-    printDocs("Conferência com patrimônio", [
+      .flatMap((b) => {
+        const item = data.items.find((i) => i.id === b.itemId);
+        if (!item) return [];
+        const assetQty = item.code ? assetQtyByCode.get(item.code) ?? 0 : 0;
+        const qtyWithoutAsset = b.qty - assetQty;
+        if (qtyWithoutAsset <= 0) return [];
+        return [{
+          name: assetQty > 0 ? `${item.name} (excedente sem patrimônio listado)` : item.name,
+          code: item.code, unit: item.unit,
+          balance: qtyWithoutAsset,
+          min: item.minQty, max: item.maxQty,
+        }];
+      })
+      .sort((a, b) => `${a.code ?? ""} ${a.name}`.localeCompare(`${b.code ?? ""} ${b.name}`, "pt-BR", { numeric: true }));
+    printDocs("Conferência de estoque — ficha única", [
       assetCountSheet({ technician: tech.name, team: team?.name ?? "", checker, date: new Date().toLocaleDateString("pt-BR"), assets: myAssets, quantityLines }),
     ]);
   };
@@ -113,7 +125,7 @@ export function StockAssetsPanel({ data, checker }: { data: StockData; checker: 
         </select>
         <input ref={fileRef} type="file" accept=".csv,.txt" hidden onChange={(e) => e.target.files?.[0] && void onFile(e.target.files[0])} />
         <Button variant="outline" disabled={!tech} onClick={() => fileRef.current?.click()}>Importar patrimônio (CSV do IXC)</Button>
-        <Button variant="outline" disabled={!tech || !myAssets.length} onClick={printSheet}>Imprimir ficha com patrimônio</Button>
+        <Button variant="outline" disabled={!tech} onClick={printSheet}>Imprimir ficha única (com + sem patrimônio)</Button>
         <Button disabled={!tech || !myAssets.length} onClick={() => setCountLines(countLinesFromAssets(assets.data?.assets ?? [], tech!.id))}>
           Conferir unidade a unidade
         </Button>
