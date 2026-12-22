@@ -217,7 +217,7 @@ export default function DashboardPage() {
             <Monitor size={16} /> Modo TV
           </Button>
           <Button asChild className={styles.gradBtn}>
-            <Link to="/planejamento">
+            <Link to="/escala?aba=planejamento">
               Planejar 5x2 <ArrowRight size={16} />
             </Link>
           </Button>
@@ -293,14 +293,14 @@ export default function DashboardPage() {
             <Skeleton className={styles.skelKpi} />
           )}
         </div>
-        <Link to="/motor" className={styles.kpi} style={{ ["--i" as string]: 2 }}>
+        <Link to="/escala?aba=plantao" className={styles.kpi} style={{ ["--i" as string]: 2 }}>
           <div className={styles.micro}>
             Plantão {scheduleEngine.formatDate(day?.sat ?? today).slice(0, 5)}–{scheduleEngine.formatDate(scheduleEngine.addDays(day?.sat ?? today, 1)).slice(0, 5)}
           </div>
           <b className={styles.kpiText}>{day && day.onCall.length ? day.onCall.map((s) => teamsById.get(s.teamId)?.code).join(" · ") : "—"}</b>
           <div className={styles.kpiSub}>{day && day.onCall.length ? onCallHours : "nenhuma dupla escalada"}</div>
         </Link>
-        <Link to="/viagens" className={styles.kpi} style={{ ["--i" as string]: 3 }}>
+        <Link to="/caixa?aba=viagens" className={styles.kpi} style={{ ["--i" as string]: 3 }}>
           <div className={styles.micro}>Em viagem</div>
           <b className={styles.kpiNum}>
             <Count value={day?.travel.length ?? 0} />
@@ -311,7 +311,7 @@ export default function DashboardPage() {
               : "ninguém fora da base"}
           </div>
         </Link>
-        <Link to="/ausencias" className={styles.kpi} style={{ ["--i" as string]: 4 }}>
+        <Link to="/escala?aba=ausencias" className={styles.kpi} style={{ ["--i" as string]: 4 }}>
           <div className={styles.micro}>Ausências</div>
           <b className={styles.kpiNum}>
             <Count value={day?.absent.length ?? 0} />
@@ -575,7 +575,7 @@ export default function DashboardPage() {
           {transitions.map((p) => {
             const left = scheduleEngine.diffDays(p.startDate, today);
             return (
-              <Link key={p.id} to="/planejamento" className={`${styles.card} ${styles.transition}`}>
+              <Link key={p.id} to="/escala?aba=planejamento" className={`${styles.card} ${styles.transition}`}>
                 <div className={styles.micro}>Transição {labels.sectorShort[p.sector]} → {p.scaleType}</div>
                 <div>
                   <b className={styles.bigDays}>{left}</b> dias · {scheduleEngine.formatDate(p.startDate)}
@@ -600,7 +600,7 @@ export default function DashboardPage() {
                 <i style={{ width: `${((data?.lockers.length ?? 0) / LOCKER_COUNT) * 100}%` }} />
               </span>
             </Link>
-            <Link to="/viagens" className={styles.miniLink}>
+            <Link to="/caixa?aba=viagens" className={styles.miniLink}>
               <span className={styles.micro}>
                 <Wallet size={12} /> Diárias do mês
               </span>

@@ -509,7 +509,7 @@ export default function MotorPage() {
       </Dialog>
 
       <p className={styles.footer}>
-        Horário do plantão e banco de horas por dupla ficam em <Link to="/plantao">Regras e banco de horas</Link>.
+        Horário do plantão e banco de horas por dupla ficam em <Link to="/escala?aba=regras">Regras e banco de horas</Link>.
       </p>
     </div>
   );

@@ -150,7 +150,7 @@ export const DayEditor = ({ data, date, view, onMore, onDone }: Props) => {
           <SlidersHorizontal size={13} /> Folga fixa toda semana…
         </button>
         {scheduleEngine.weekdayIndex(date) >= 5 && (
-          <Link to="/motor" className={styles.link}>
+          <Link to="/escala?aba=plantao" className={styles.link}>
             <Siren size={13} /> Escala de plantão
           </Link>
         )}

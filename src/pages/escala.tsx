@@ -347,7 +347,7 @@ export default function SchedulePage() {
                         {isCompDay
                           ? `Folga de compensação do plantão de ${scheduleEngine.formatDate(shift.weekendStart)}.`
                           : `Plantão do fim de semana ${scheduleEngine.formatDate(shift.weekendStart)} — folga em ${shift.compDates.map(scheduleEngine.formatDate).join(" e ")}.`}{" "}
-                        <Link to="/motor" className={styles.inlineLink}>
+                        <Link to="/escala?aba=plantao" className={styles.inlineLink}>
                           Trocar na Escala de plantão →
                         </Link>
                       </span>

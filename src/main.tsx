@@ -8,19 +8,14 @@ import { AppShell } from "./components/AppShell";
 import { AuthGate } from "./components/AuthGate";
 import { AppUpdateGate } from "./components/AppUpdateGate";
 import DashboardPage from "./pages/_index";
-import SchedulePage from "./pages/escala";
-import OnCallPage from "./pages/plantao";
+import ScheduleHubPage from "./pages/escalaHub";
 import HolidaysPage from "./pages/feriados";
-import PlanningPage from "./pages/planejamento";
 import TeamsPage from "./pages/equipes";
-import AbsencesPage from "./pages/ausencias";
 import LockersPage from "./pages/armarios";
-import TripsPage from "./pages/viagens";
 import TvPage from "./pages/tv";
-import MotorPage from "./pages/motor";
 import StockPage from "./pages/estoque";
 import AccessPage from "./pages/acessos";
-import CashPage from "./pages/caixa";
+import CashHubPage from "./pages/caixaHub";
 import MyAreaPage from "./pages/meu";
 import SecurityPage from "./pages/seguranca";
 import { useProfile } from "./helpers/profile";
@@ -28,18 +23,18 @@ import { registerServiceWorker } from "./helpers/push";
 
 const pages = [
   { path: "/", element: <DashboardPage /> },
-  { path: "/escala", element: <SchedulePage /> },
-  { path: "/plantao", element: <OnCallPage /> },
-  { path: "/motor", element: <MotorPage /> },
+  { path: "/escala", element: <ScheduleHubPage /> },
+  { path: "/plantao", element: <Navigate to="/escala?aba=regras" replace /> },
+  { path: "/motor", element: <Navigate to="/escala?aba=plantao" replace /> },
   { path: "/feriados", element: <HolidaysPage /> },
-  { path: "/planejamento", element: <PlanningPage /> },
+  { path: "/planejamento", element: <Navigate to="/escala?aba=planejamento" replace /> },
   { path: "/equipes", element: <TeamsPage /> },
-  { path: "/ausencias", element: <AbsencesPage /> },
-  { path: "/viagens", element: <TripsPage /> },
+  { path: "/ausencias", element: <Navigate to="/escala?aba=ausencias" replace /> },
+  { path: "/viagens", element: <Navigate to="/caixa?aba=viagens" replace /> },
   { path: "/armarios", element: <LockersPage /> },
   { path: "/estoque", element: <StockPage /> },
   { path: "/acessos", element: <AccessPage /> },
-  { path: "/caixa", element: <CashPage /> },
+  { path: "/caixa", element: <CashHubPage /> },
   { path: "/meu", element: <MyAreaPage /> },
   { path: "/seguranca", element: <SecurityPage /> },
 ];

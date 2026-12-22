@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, CalendarRange, Wand2, Users, CalendarOff, Siren, PartyPopper, LockKeyhole, Plane, Cpu, PackageCheck, KeyRound, Wallet, Smartphone, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, CalendarRange, Users, PartyPopper, LockKeyhole, PackageCheck, KeyRound, Wallet, Smartphone, ShieldCheck } from "lucide-react";
 import { useProfile } from "../helpers/profile";
 import { ThemeModeSwitch } from "./ThemeModeSwitch";
 import { DatabaseMenu } from "./DatabaseMenu";
@@ -10,13 +10,8 @@ import styles from "./AppShell.module.css";
 const NAV = [
   { to: "/", label: "Painel", icon: LayoutDashboard, end: true },
   { to: "/escala", label: "Escala", icon: CalendarRange },
-  { to: "/motor", label: "Escala de plantão", icon: Siren },
-  { to: "/plantao", label: "Regras e banco de horas", icon: Cpu },
   { to: "/feriados", label: "Feriados", icon: PartyPopper },
-  { to: "/viagens", label: "Viagens e diárias", icon: Plane },
-  { to: "/planejamento", label: "Planejamento 6x1 → 5x2", icon: Wand2 },
   { to: "/equipes", label: "Equipes e duplas", icon: Users },
-  { to: "/ausencias", label: "Ausências", icon: CalendarOff },
   { to: "/armarios", label: "Armários", icon: LockKeyhole },
   { to: "/estoque", label: "Conferência de estoque", icon: PackageCheck },
   { to: "/caixa", label: "Caixa das equipes", icon: Wallet },

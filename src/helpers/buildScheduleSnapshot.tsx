@@ -132,7 +132,7 @@ export function buildScheduleSnapshot(data: OutputType, startDate: string, days:
             message: `Plantão de ${teamCode.get(v.teamId)} comprometido — ${v.absentMemberIds.map((m) => techName.get(m)).join(", ")} ausente.`,
             fixes: [
               ...substitutes.map((o) => ({ kind: "swapOnCall" as const, shiftId: v.onCallId!, teamId: o.teamId })),
-              { kind: "link" as const, to: "/motor", label: "Escala de plantão" },
+              { kind: "link" as const, to: "/escala?aba=plantao", label: "Escala de plantão" },
             ],
           });
           if (substitutes.length > 0) {
@@ -174,7 +174,7 @@ export function buildScheduleSnapshot(data: OutputType, startDate: string, days:
                   .map((v) => ({ kind: "holidayOnCall" as const, holidayId: holiday.id, teamId: v.teamId }))
               : offTeams.map((v) => ({ kind: "callTeam" as const, teamId: v.teamId, dates: [date] }))),
             { kind: "link" as const, to: "/escala", label: "Ajustar na escala" },
-            { kind: "link" as const, to: "/planejamento", label: "Mudar o mínimo" },
+            { kind: "link" as const, to: "/escala?aba=planejamento", label: "Mudar o mínimo" },
           ],
         });
       }
@@ -186,7 +186,7 @@ export function buildScheduleSnapshot(data: OutputType, startDate: string, days:
           sector,
           severity: "atencao",
           message: `${teamCode.get(v.teamId)} em viagem${trip ? ` para ${trip.destination}` : ""} — fora da cobertura local.`,
-          fixes: [{ kind: "link", to: "/viagens", label: "Ver viagem" }],
+          fixes: [{ kind: "link", to: "/caixa?aba=viagens", label: "Ver viagem" }],
         });
       }
       for (const v of partialViews) {
@@ -199,7 +199,7 @@ export function buildScheduleSnapshot(data: OutputType, startDate: string, days:
             sector,
             severity: "atencao",
             message: `${teamCode.get(v.teamId)} desfalcada — ${away} em viagem para ${trip.destination}.`,
-            fixes: [{ kind: "link", to: "/viagens", label: "Ver viagem" }],
+            fixes: [{ kind: "link", to: "/caixa?aba=viagens", label: "Ver viagem" }],
           });
           continue;
         }
@@ -215,7 +215,7 @@ export function buildScheduleSnapshot(data: OutputType, startDate: string, days:
           fixes: absent
             ? [
                 { kind: "link", to: "/escala", label: "Ajustar na escala" },
-                { kind: "link", to: "/ausencias", label: "Ver ausências" },
+                { kind: "link", to: "/escala?aba=ausencias", label: "Ver ausências" },
               ]
             : [{ kind: "link", to: "/equipes", label: "Completar a dupla" }],
         });

@@ -178,7 +178,7 @@ export default function OnCallPage() {
         description="Horário do plantão de cada setor e banco de horas de cada dupla (horas de plantão x dias de folga)."
         actions={
           <Button asChild>
-            <Link to="/motor">
+            <Link to="/escala?aba=plantao">
               <CalendarCheck size={16} /> Editar escala de plantão
             </Link>
           </Button>
@@ -239,7 +239,7 @@ export default function OnCallPage() {
       </section>
 
       {/* A escala de plantão (quem, quando, folga) é editada numa tela só */}
-      <Link to="/motor" className={styles.goEditor}>
+      <Link to="/escala?aba=plantao" className={styles.goEditor}>
         <CalendarCheck size={22} />
         <span>
           <b>Escala de plantão</b>

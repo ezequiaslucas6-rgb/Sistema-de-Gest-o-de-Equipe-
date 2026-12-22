@@ -95,7 +95,7 @@ export const TeamDetailDialog = ({ data, teamId, date, days, onOpenChange }: Pro
 
             <div className={styles.actions}>
               <Button asChild variant="outline" size="sm">
-                <Link to="/ausencias">
+                <Link to="/escala?aba=ausencias">
                   <CalendarOff size={15} /> Registrar ausência
                 </Link>
               </Button>
