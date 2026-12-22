@@ -203,7 +203,14 @@ export function buildScheduleSnapshot(data: OutputType, startDate: string, days:
           });
           continue;
         }
-        const absent = v.absentMemberIds.map((m) => techName.get(m)).join(", ");
+        // férias programadas não geram alerta de atenção "equipe desfalcada"
+        const onVacation = (id: number) =>
+          data.absences.some((a) => a.technicianId === id && a.kind === "ferias" && a.startDate <= date && date <= a.endDate);
+        if (v.absentMemberIds.length > 0 && v.absentMemberIds.every(onVacation)) continue;
+        const absent = v.absentMemberIds
+          .filter((m) => !onVacation(m))
+          .map((m) => techName.get(m))
+          .join(", ");
         alerts.push({
           date,
           endDate: date,
